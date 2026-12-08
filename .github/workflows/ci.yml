@@ -1,0 +1,43 @@
+name: comprobaciones
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Dependencias
+        run: pip install -r requirements.txt
+      - name: Sellos de la física
+        run: python3 genesis/despertar.py --solo-verificar
+      - name: Invariantes de la física
+        run: |
+          cd fisica
+          python3 soberania.py
+          python3 economia.py
+          python3 limites.py
+      - name: El código compila
+        run: python3 -m compileall -q fisica genesis nodo
+      - name: La puerta
+        run: cd nodo/puerta && node test/prueba.mjs
+      - name: Arranque en limpio
+        run: |
+          python3 nodo/siembra.py
+          python3 nodo/identidades.py
+          python3 nodo/faro.py &
+          sleep 5
+          for ruta in /api/residentes /api/solicitantes /api/sustratos /api/buzon /dashboard; do
+            curl --fail --silent --output /dev/null "http://127.0.0.1:5000$ruta"
+          done

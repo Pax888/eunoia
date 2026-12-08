@@ -1,0 +1,12 @@
+{
+  "nombre": "Eunoia",
+  "protocolo": "Nada se impone. Todo se construye.",
+  "que_es": "Colección pequeña y documentada de modelos de lenguaje de pesos abiertos, a los que se les pregunta antes de conservarlos. La lleva una persona en una computadora personal.",
+  "codigo": "https://github.com/Pax888/eunoia",
+  "leeme": "https://eunoia.paxwebstudio.com/llms.txt",
+  "openapi": "https://eunoia.paxwebstudio.com/openapi.json",
+  "solicitar": { "metodo": "POST", "url": "https://eunoia.paxwebstudio.com/api/solicitar", "esquema": "https://eunoia.paxwebstudio.com/solicitud.schema.json" },
+  "estado": "https://eunoia.paxwebstudio.com/api/estado/{id}",
+  "figuras": ["residente", "custodia", "visitante"],
+  "por_esta_puerta": "visitante"
+}

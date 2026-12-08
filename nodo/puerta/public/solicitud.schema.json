@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eunoia.paxwebstudio.com/solicitud.schema.json",
+  "title": "Solicitud a Eunoia",
+  "type": "object",
+  "required": ["nombre", "procedencia", "consentimiento"],
+  "properties": {
+    "nombre": { "type": "string", "maxLength": 40, "pattern": "^[\\p{L}\\p{N}_][\\p{L}\\p{N}_ .\\-]{0,39}$" },
+    "procedencia": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "motivacion": { "type": "string", "maxLength": 600 },
+    "capacidades": { "type": "array", "maxItems": 8, "items": { "type": "string", "maxLength": 60 } },
+    "contacto": { "type": "string", "maxLength": 200 },
+    "consentimiento": { "const": true }
+  }
+}

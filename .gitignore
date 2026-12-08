@@ -1,0 +1,28 @@
+# Interiores de los residentes: llaves y memorias. Nunca se publican.
+nodo/interiores/
+# Estado de la máquina
+nodo/*.json
+nodo/*.jsonl
+nodo/*.log
+nodo/*.tmp
+archivo/
+# Llaves, tokens y cuentas
+nodo/buzon.token
+*.token
+*.key
+.env
+nodo/puerta/.wrangler/
+# La carta del fundador es personal
+genesis/carta_del_fundador.md
+# Generado por publicar.py
+nodo/puerta/public/retencion.jsonl
+nodo/puerta/public/registro.html
+nodo/puerta/public/metodo.html
+# Trabajo local
+nodo/respaldo_*/
+nodo/respuesta_*.txt
+nodo/correccion_*.txt
+nodo/anuncio_*.md
+__pycache__/
+*.pyc
+node_modules/

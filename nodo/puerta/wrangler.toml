@@ -1,0 +1,8 @@
+name = "eunoia-puerta"
+compatibility_date = "2026-11-01"
+pages_build_output_dir = "public"
+
+# Sustituye el id por el que te devuelva:  npx wrangler kv namespace create BUZON
+[[kv_namespaces]]
+binding = "BUZON"
+id = "PON_AQUI_EL_ID_DEL_NAMESPACE"
